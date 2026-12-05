@@ -6,14 +6,14 @@ class Intake(BaseModel):
 
 
 class SensorInput(Intake):
-    '传感器注册由负责人核对测量类型与采样频率后，执行注册传感器。'
+    '传感器注册由负责人核对测量类型与采样频率后，执行注册传感器；安装桥段可凭交接编号关联装机对照表。'
     field_1: str = Field(
         alias='传感器编号',
         min_length=1,
     )
-    field_2: str = Field(
+    field_2: str | None = Field(
         alias='安装桥段',
-        min_length=1,
+        default=None,
     )
     field_3: str = Field(
         alias='测量类型',
@@ -39,39 +39,55 @@ class SensorInput(Intake):
         alias='备注说明',
         default=None,
     )
+    field_9: str | None = Field(
+        alias='交接编号',
+        default=None,
+    )
 
 
 class BridgeSegInput(Intake):
-    '桥梁分段由负责人核对起点桩号与结构类型后，执行登记桥段。'
+    '桥梁分段由负责人核对桥梁编号、桩号单位与结构类型后，执行登记桥段。'
     field_1: str = Field(
-        alias='段号',
+        alias='桥梁编号',
         min_length=1,
     )
     field_2: str = Field(
-        alias='起点桩号',
+        alias='段号',
         min_length=1,
     )
     field_3: str = Field(
+        alias='起点桩号',
+        min_length=1,
+    )
+    field_4: str = Field(
         alias='终点桩号',
         min_length=1,
     )
-    field_4: str | None = Field(
+    field_5: str = Field(
+        alias='桩号单位',
+        min_length=1,
+    )
+    field_6: str | None = Field(
         alias='结构类型',
         default=None,
     )
-    field_5: str | None = Field(
+    field_7: str = Field(
+        alias='归档来源',
+        min_length=1,
+    )
+    field_8: str | None = Field(
         alias='登记编号',
         default=None,
     )
-    field_6: str | None = Field(
+    field_9: str | None = Field(
         alias='负责人',
         default=None,
     )
-    field_7: str | None = Field(
+    field_10: str | None = Field(
         alias='生效版本',
         default=None,
     )
-    field_8: str | None = Field(
+    field_11: str | None = Field(
         alias='备注说明',
         default=None,
     )

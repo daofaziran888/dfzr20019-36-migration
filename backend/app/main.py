@@ -11,10 +11,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.dispatch_feature import router as feature_router
 from app.intake import router as intake_router
 from app.config import settings
+from app.routers.install_table import router as install_router
 from app.routers import ROUTERS
 from app.store import store
 
-app = FastAPI(title="桥梁结构监测数据总线服务", version="1.0.0")
+app = FastAPI(title="桥梁结构监测数据总线服务", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -40,5 +41,7 @@ def overview() -> dict[str, object]:
 # 否则固定路径会被动态路径抢先匹配。
 app.include_router(feature_router)
 app.include_router(intake_router)
+# 装机对照表使用固定路径 /api/install-table，需先于动态 /api/{module} 注册。
+app.include_router(install_router)
 for module in ROUTERS:
     app.include_router(module.router)
